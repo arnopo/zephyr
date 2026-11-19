@@ -1,0 +1,42 @@
+# Copyright (c) 2026 STMicroelectronics
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  STM32 IPCC (Inter-Processor Communication Controller) MBOX
+
+  Each IPCC channel is bidirectional: the same channel index is used to
+  signal the remote processor and to receive notifications from it.
+
+compatible: "st,mbox-stm32-ipcc"
+
+include: [base.yaml, mailbox-controller.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  interrupt-names:
+    required: true
+    description: |
+      Must contain "rxo" (receive channel occupied). "txf" (transmit channel
+      free) may be listed but is not used by the driver.
+
+  st,channels-count:
+    type: int
+    required: true
+    description: |
+      Number of IPCC channels used, starting from channel 0. Must not exceed
+      the number of channels reported by the IPCC HWCFGR register.
+
+  st,proc-id:
+    type: int
+    required: true
+    enum: [1, 2]
+    description: |
+      IPCC processor side (1 or 2) used by this core on this IPCC instance.
+
+mbox-cells:
+  - channel
