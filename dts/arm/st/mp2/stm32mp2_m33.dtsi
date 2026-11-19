@@ -188,6 +188,8 @@
 		mailbox: ipcc1@40490000 {
 			compatible = "st,stm32-ipcc-mailbox";
 			reg = <0x40490000 0x400>;
+			interrupts = <171 0>, <172 0>;
+			interrupt-names = "rxo", "txf";
 			status = "disabled";
 		};
 
@@ -308,6 +310,14 @@
 				gpio-controller;
 				#gpio-cells = <2>;
 			};
+		};
+
+		ipcc2: ipcc2@46250000 {
+			compatible = "st,stm32-ipcc-mailbox";
+			reg = <0x46250000 0x400>;
+			interrupts = <175 0>, <176 0>;
+			interrupt-names = "rxo", "txf";
+			status = "disabled";
 		};
 
 		crc: crc@504c0000 {
